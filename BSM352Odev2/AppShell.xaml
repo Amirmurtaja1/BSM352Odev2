@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    AppShell: Uygulamanın gezinme (navigasyon) yapısı.
+    Sol üstteki ☰ menüsünden 4 sayfa arasında geçiş yapılır.
+    İlk sıradaki sayfa (Ana Sayfa) uygulama açıldığında gösterilir.
+-->
+<Shell x:Class="BSM352Odev2.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:BSM352Odev2.Pages"
+       Shell.FlyoutBehavior="Flyout"
+       Shell.BackgroundColor="{StaticResource Primary}"
+       Shell.ForegroundColor="White"
+       Shell.TitleColor="White"
+       Shell.UnselectedColor="#B3FFFFFF"
+       FlyoutBackgroundColor="White">
+
+    <!-- Menünün üst kısmı -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{StaticResource Primary}" Padding="20,40,20,20">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="BSM352"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+                <Label Text="Görsel Programlama · Ödev 2"
+                       FontSize="14"
+                       TextColor="#E0F2F1" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Menü öğeleri -->
+    <FlyoutItem Title="Ana Sayfa" Icon="ic_home.png">
+        <ShellContent Title="Ana Sayfa"
+                      Route="AnaSayfa"
+                      ContentTemplate="{DataTemplate pages:AnaSayfa}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kredi Hesaplama" Icon="ic_kredi.png">
+        <ShellContent Title="Kredi Hesaplama"
+                      Route="KrediHesaplama"
+                      ContentTemplate="{DataTemplate pages:KrediSayfasi}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Vücut Kitle İndeksi" Icon="ic_vki.png">
+        <ShellContent Title="Vücut Kitle İndeksi"
+                      Route="VucutKitleIndeksi"
+                      ContentTemplate="{DataTemplate pages:VkiSayfasi}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Renk Seçici" Icon="ic_renk.png">
+        <ShellContent Title="Renk Seçici"
+                      Route="RenkSecici"
+                      ContentTemplate="{DataTemplate pages:RenkSeciciSayfasi}" />
+    </FlyoutItem>
+
+</Shell>

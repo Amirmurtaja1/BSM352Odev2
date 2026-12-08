@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    SAYFA 4: RENK SEÇİCİ
+    Kullanılan kontroller:
+      - Slider : Kırmızı (R), Yeşil (G), Mavi (B) değerleri (0-255)
+      - Label  : her slider'ın değeri ve #RRGGBB renk kodu
+      - Button : Kopyala ve Rastgele Renk
+    Sayfanın arka plan rengi seçilen renge göre anlık değişir.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352Odev2.Pages.RenkSeciciSayfasi"
+             Title="Renk Seçici">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- ===== Kontrol kartı ===== -->
+            <Border Style="{StaticResource Kart}">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Renk Seçici" Style="{StaticResource SayfaBasligi}" Margin="0,0,0,8" />
+
+                    <!-- Kırmızı -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="KIRMIZI (R)" Style="{StaticResource AlanBasligi}"
+                               TextColor="#DC2626" VerticalOptions="Center" />
+                        <Label x:Name="lblKirmizi" Grid.Column="1"
+                               Style="{StaticResource DegerEtiketi}" TextColor="#DC2626" />
+                    </Grid>
+                    <Slider x:Name="sliderKirmizi"
+                            Maximum="255" Minimum="0" Value="15"
+                            MinimumTrackColor="#DC2626" ThumbColor="#DC2626" />
+
+                    <!-- Yeşil -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                        <Label Text="YEŞİL (G)" Style="{StaticResource AlanBasligi}"
+                               TextColor="#16A34A" VerticalOptions="Center" />
+                        <Label x:Name="lblYesil" Grid.Column="1"
+                               Style="{StaticResource DegerEtiketi}" TextColor="#16A34A" />
+                    </Grid>
+                    <Slider x:Name="sliderYesil"
+                            Maximum="255" Minimum="0" Value="118"
+                            MinimumTrackColor="#16A34A" ThumbColor="#16A34A" />
+
+                    <!-- Mavi -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                        <Label Text="MAVİ (B)" Style="{StaticResource AlanBasligi}"
+                               TextColor="#2563EB" VerticalOptions="Center" />
+                        <Label x:Name="lblMavi" Grid.Column="1"
+                               Style="{StaticResource DegerEtiketi}" TextColor="#2563EB" />
+                    </Grid>
+                    <Slider x:Name="sliderMavi"
+                            Maximum="255" Minimum="0" Value="110"
+                            MinimumTrackColor="#2563EB" ThumbColor="#2563EB" />
+
+                    <!-- Renk kodu (#RRGGBB) ve küçük önizleme -->
+                    <Border StrokeShape="RoundRectangle 12"
+                            Stroke="{StaticResource KenarRengi}"
+                            Padding="14,10"
+                            Margin="0,10,0,0">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <BoxView x:Name="boxOnizleme"
+                                     WidthRequest="36" HeightRequest="36"
+                                     CornerRadius="18" />
+                            <Label x:Name="lblRenkKodu"
+                                   Grid.Column="1"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   HorizontalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Butonlar -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                        <Button x:Name="btnKopyala"
+                                Text="📋 Kopyala"
+                                Clicked="BtnKopyala_Clicked" />
+                        <Button x:Name="btnRastgele"
+                                Grid.Column="1"
+                                Text="🎲 Rastgele Renk"
+                                BackgroundColor="{StaticResource Accent}"
+                                Clicked="BtnRastgele_Clicked" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="lblBilgi"
+                   Text="Sayfanın arka planı seçtiğiniz renge göre değişir."
+                   FontSize="13"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

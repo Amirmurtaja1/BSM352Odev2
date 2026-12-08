@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<!-- Uygulamanın renk paleti: tüm sayfalarda aynı renkler kullanılır -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Primary">#0F766E</Color>          <!-- Ana renk (koyu turkuaz) -->
+    <Color x:Key="PrimaryDark">#115E59</Color>
+    <Color x:Key="PrimaryLight">#CCFBF1</Color>
+    <Color x:Key="Accent">#F59E0B</Color>           <!-- Vurgu rengi (turuncu) -->
+
+    <Color x:Key="SayfaArkaPlan">#F1F5F9</Color>    <!-- Sayfa zemin rengi -->
+    <Color x:Key="KartArkaPlan">#FFFFFF</Color>
+    <Color x:Key="KenarRengi">#E2E8F0</Color>
+
+    <Color x:Key="MetinKoyu">#0F172A</Color>
+    <Color x:Key="MetinIkincil">#64748B</Color>
+
+    <Color x:Key="Hata">#DC2626</Color>
+    <Color x:Key="Basari">#16A34A</Color>
+
+</ResourceDictionary>

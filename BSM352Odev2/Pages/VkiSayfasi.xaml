@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    SAYFA 3: VÜCUT KİTLE İNDEKSİ (VKİ)
+    Kullanılan kontroller:
+      - Slider : kilo ve boy seçimi
+      - Label  : seçilen değerler, VKİ değeri ve kategori
+    VKİ, slider'lar hareket ettikçe anlık (dinamik) hesaplanır; buton yoktur.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352Odev2.Pages.VkiSayfasi"
+             Title="Vücut Kitle İndeksi">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Vücut Kitle İndeksi" Style="{StaticResource SayfaBasligi}" />
+            <Label Text="VKİ = Kilo (kg) / Boy² (m)"
+                   FontSize="15"
+                   TextColor="{StaticResource MetinIkincil}"
+                   HorizontalOptions="Center" />
+
+            <!-- ===== Kilo ve boy seçimi ===== -->
+            <Border Style="{StaticResource Kart}">
+                <VerticalStackLayout Spacing="6">
+
+                    <!-- Kilo -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="KİLO (KG)"
+                               Style="{StaticResource AlanBasligi}"
+                               VerticalOptions="Center" />
+                        <Label x:Name="lblKilo"
+                               Grid.Column="1"
+                               Style="{StaticResource DegerEtiketi}" />
+                    </Grid>
+                    <!-- Not: Maximum, Minimum'dan ÖNCE yazılmalıdır -->
+                    <Slider x:Name="sliderKilo"
+                            Maximum="200"
+                            Minimum="30"
+                            Value="70" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="30 kg" FontSize="12" TextColor="{StaticResource MetinIkincil}" />
+                        <Label Text="200 kg" Grid.Column="1" FontSize="12"
+                               TextColor="{StaticResource MetinIkincil}" HorizontalOptions="End" />
+                    </Grid>
+
+                    <!-- Boy -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+                        <Label Text="BOY (CM)"
+                               Style="{StaticResource AlanBasligi}"
+                               VerticalOptions="Center" />
+                        <Label x:Name="lblBoy"
+                               Grid.Column="1"
+                               Style="{StaticResource DegerEtiketi}" />
+                    </Grid>
+                    <Slider x:Name="sliderBoy"
+                            Maximum="220"
+                            Minimum="100"
+                            Value="170" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="100 cm" FontSize="12" TextColor="{StaticResource MetinIkincil}" />
+                        <Label Text="220 cm" Grid.Column="1" FontSize="12"
+                               TextColor="{StaticResource MetinIkincil}" HorizontalOptions="End" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Sonuç ===== -->
+            <Border x:Name="kartSonuc" Style="{StaticResource Kart}">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="VKİ DEĞERİNİZ"
+                           Style="{StaticResource AlanBasligi}"
+                           HorizontalOptions="Center" />
+                    <Label x:Name="lblVkiDegeri"
+                           FontSize="44"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                    <Label x:Name="lblVkiDurumu"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== Kategori tablosu (bilgi amaçlı) ===== -->
+            <Border Style="{StaticResource Kart}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="VKİ KATEGORİLERİ" Style="{StaticResource AlanBasligi}" Margin="0,0,0,6" />
+                    <Label Text="16'dan küçük → İleri Düzeyde Zayıf" FontSize="13" />
+                    <Label Text="16 – 16,99 → Orta Düzeyde Zayıf" FontSize="13" />
+                    <Label Text="17 – 18,49 → Hafif Düzeyde Zayıf" FontSize="13" />
+                    <Label Text="18,50 – 24,99 → Normal Kilolu" FontSize="13" />
+                    <Label Text="25 – 29,99 → Hafif Şişman / Fazla Kilolu" FontSize="13" />
+                    <Label Text="30 – 34,99 → 1. Derecede Obez" FontSize="13" />
+                    <Label Text="35 – 39,99 → 2. Derecede Obez" FontSize="13" />
+                    <Label Text="40 ve üzeri → 3. Derecede Obez / Morbid Obez" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

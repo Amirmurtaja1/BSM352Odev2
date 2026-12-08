@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    SAYFA 1: ANA SAYFA
+    Uygulama açıldığında ilk görünen ekran.
+    Kullanılan kontroller: Image (profil resmi), Label (ad-soyad ve bilgiler), Border (kart görünümü)
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BSM352Odev2.Pages.AnaSayfa"
+             Title="Ana Sayfa">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,32" Spacing="20">
+
+            <!-- Profil resmi: yuvarlak çerçeve içinde -->
+            <Border WidthRequest="190"
+                    HeightRequest="190"
+                    StrokeThickness="5"
+                    Stroke="{StaticResource Primary}"
+                    BackgroundColor="White"
+                    HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <Ellipse />
+                </Border.StrokeShape>
+                <Image x:Name="imgProfil"
+                       Source="profil.png"
+                       Aspect="AspectFill" />
+            </Border>
+
+            <!-- Öğrencinin adı ve soyadı -->
+            <Label x:Name="lblAdSoyad"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- Öğrenci numarası -->
+            <Label x:Name="lblOgrenciNo"
+                   FontSize="16"
+                   TextColor="{StaticResource MetinIkincil}"
+                   HorizontalOptions="Center" />
+
+            <!-- Üniversite / bölüm / ders bilgileri -->
+            <Border Style="{StaticResource Kart}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Bartın Üniversitesi"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                    <Label Text="Bilgisayar Mühendisliği"
+                           TextColor="{StaticResource MetinIkincil}"
+                           HorizontalOptions="Center" />
+                    <BoxView HeightRequest="1"
+                             Color="{StaticResource KenarRengi}"
+                             Margin="0,4" />
+                    <Label Text="BSM352 · Görsel Programlama"
+                           HorizontalOptions="Center" />
+                    <Label Text="ÖDEV-2"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Kullanıcıya yol gösteren bilgi kutusu -->
+            <Border Style="{StaticResource Kart}"
+                    BackgroundColor="{StaticResource PrimaryLight}"
+                    Stroke="Transparent">
+                <Label Text="Sol üstteki ☰ menüsünden Kredi Hesaplama, Vücut Kitle İndeksi ve Renk Seçici sayfalarına geçebilirsiniz."
+                       FontSize="14"
+                       TextColor="{StaticResource PrimaryDark}"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
